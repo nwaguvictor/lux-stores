@@ -1,0 +1,42 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { cn } from '@/lib/utils';
+
+type ProductImagesProps = {
+  images: string[];
+};
+
+const ProductImages = ({ images }: ProductImagesProps) => {
+  console.log(images);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  return (
+    <div className="space-y-4">
+      <Image
+        src={images[currentIndex]}
+        alt="Product Image"
+        width={1000}
+        height={1000}
+        className="min-h-[300px] object-cover object-center"
+      />
+      <div className="flex">
+        {images.map((image, index) => (
+          <div
+            key={image}
+            onClick={() => setCurrentIndex(index)}
+            className={cn(
+              'border mr-2 cursor-pointer hover:border-orange-600',
+              currentIndex === index && 'border-orange-500',
+            )}
+          >
+            <Image src={image} alt="Product Image" width={100} height={100} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default ProductImages;
