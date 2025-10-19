@@ -12,7 +12,7 @@ import { signInWithCredentials } from '@/lib/actions/user.actions';
 import { useSearchParams } from 'next/navigation';
 
 const CredentialsSignInForm = () => {
-  const [data, action, isPending] = useActionState(signInWithCredentials, {
+  const [data, action] = useActionState(signInWithCredentials, {
     success: false,
     message: '',
   });

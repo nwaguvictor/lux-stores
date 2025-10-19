@@ -46,14 +46,34 @@ export const config: NextAuthConfig = {
     }),
   ],
   callbacks: {
-    async session({ session, user, trigger, token }) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async session({ session, user, trigger, token }: any) {
       session.user.id = token.sub as string;
+      session.user.name = token.name as string;
+      session.user.role = token.role as string;
 
       if (trigger === 'update') {
         session.user.name = user.name;
       }
 
       return session;
+    },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async jwt({ token, user, trigger, session }: any) {
+      if (user) {
+        token.role = user.role;
+
+        if (user.name === 'NO_NAME') {
+          token.name = user.email!.split('@')[0];
+        }
+
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { name: token.name },
+        });
+      }
+
+      return token;
     },
   },
 };

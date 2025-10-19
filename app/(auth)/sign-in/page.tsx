@@ -27,7 +27,7 @@ const SignInPage = async (props: {
   return (
     <div className="w-full max-w-md mx-auto">
       <Card>
-        <CardHeader className="space-y-4">
+        <CardHeader>
           <Link href="/" className="flex-center">
             <Image
               src="/images/logo.svg"
